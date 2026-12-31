@@ -92,6 +92,9 @@ class EvaluatorTest < Test::Unit::TestCase
     assert_equal [20], Evaluator.new.eval("68 ftoc")
     assert_equal [-40], Evaluator.new.eval("-40 ftoc")
     assert_equal [37.0], Evaluator.new.eval("98.6 ftoc")
+    result = Evaluator.new.eval("100 ftoc")
+    assert_equal 1, result.size
+    assert_in_delta 37.77777777777778, result[0], 1e-12
   end
 
   def test_operator_ctof
@@ -100,6 +103,7 @@ class EvaluatorTest < Test::Unit::TestCase
     assert_equal [68], Evaluator.new.eval("20 ctof")
     assert_equal [-40], Evaluator.new.eval("-40 ctof")
     assert_equal [98.6], Evaluator.new.eval("37.0 ctof")
+    assert_equal [98.6], Evaluator.new.eval("37 ctof")
   end
 
   def test_help

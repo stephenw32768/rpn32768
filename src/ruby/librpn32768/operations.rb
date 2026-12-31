@@ -419,7 +419,7 @@ module RPN32768
       ['ftoc']
     end
     def perform
-      s.push((s.pop - 32) * 5 / 9)
+      s.push((s.pop - 32) * 5 / 9.0)
     end
   end
 
@@ -428,7 +428,7 @@ module RPN32768
       ['ctof']
     end
     def perform
-      s.push(s.pop * 9 / 5 + 32)
+      s.push(s.pop * 9 / 5.0 + 32)
     end
   end
 
