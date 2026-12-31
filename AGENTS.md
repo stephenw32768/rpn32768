@@ -52,7 +52,8 @@ No external gems, bundler, or build step are used. Target Ruby >= 2.0 compatibil
 ### Style & Scope
 
 - Use 2-space indentation.
-- Preserve the BSD 3-Clause copyright header (`Copyright (c) 2007-2026 Stephen Williams`) on existing files and include it on new Ruby source/test files.
+- Preserve the BSD 3-Clause copyright header (`Copyright (c) 2007-2026 Stephen Williams`) on existing files and include it on new Ruby source/test files. Keep the ending year in the copyright header up to date when making changes in a new year.
+- When committing changes as an agent, include a `Co-authored-by:` trailer in the commit message.
 - If adding new files under `src/ruby/`, ensure `Rakefile`'s `install` task still copies them (`FileUtils.copy_entry('src/ruby', install_dir)` copies recursively).
 - Keep changes focused on the task; existing `#noinspection` comments in `librpn32768.rb` and `operations.rb` are intentional RubyMine/IDEA annotations.
 - Note that `Evaluator` is not thread-safe and `show_help` does not currently downcase its `help <op>` lookup argument.
