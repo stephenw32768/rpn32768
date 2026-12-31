@@ -86,6 +86,22 @@ class EvaluatorTest < Test::Unit::TestCase
     assert_equal [3], rpn.stack
   end
 
+  def test_operator_ftoc
+    assert_equal [100], Evaluator.new.eval("212 ftoc")
+    assert_equal [0], Evaluator.new.eval("32 ftoc")
+    assert_equal [20], Evaluator.new.eval("68 ftoc")
+    assert_equal [-40], Evaluator.new.eval("-40 ftoc")
+    assert_equal [37.0], Evaluator.new.eval("98.6 ftoc")
+  end
+
+  def test_operator_ctof
+    assert_equal [32], Evaluator.new.eval("0 ctof")
+    assert_equal [212], Evaluator.new.eval("100 ctof")
+    assert_equal [68], Evaluator.new.eval("20 ctof")
+    assert_equal [-40], Evaluator.new.eval("-40 ctof")
+    assert_equal [98.6], Evaluator.new.eval("37.0 ctof")
+  end
+
   def test_help
     rpn = Evaluator.new
     output = []
