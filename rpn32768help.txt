@@ -213,7 +213,7 @@ Pops a number from the stack.  Takes the popped number to be a temperature in
 degrees Fahrenheit.  Pushes the equivalent temperature in degrees Celsius
 onto the stack.
 Example: 212 ftoc
-Result: 100
+Result: 100.0
 
 ctof Celsius to Fahrenheit
 Pops a number from the stack.  Takes the popped number to be a temperature in
