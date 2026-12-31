@@ -8,7 +8,7 @@ can be run to evaluate a single expression, or interactively.
 ## Prerequisites
 
 It's written in Ruby and requires a version of the Ruby interpreter that isn't completely ancient.  I use
-whatever happens to be shipped by Fedora; anything later than 2.0 is probably okay.
+whatever happens to be shipped in Debian's stable distribution; anything later than 2.0 is probably okay.
 
 ## Installation
 
