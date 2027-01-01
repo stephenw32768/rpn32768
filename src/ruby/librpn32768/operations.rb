@@ -327,6 +327,8 @@ module RPN32768
     end
     def perform
       s.push(Math.log10(s.pop))
+    rescue Math::DomainError
+      raise OperandOutOfRangeException.new
     end
   end
 
@@ -336,6 +338,8 @@ module RPN32768
     end
     def perform
       s.push(Math.log(s.pop))
+    rescue Math::DomainError
+      raise OperandOutOfRangeException.new
     end
   end
 
@@ -390,6 +394,8 @@ module RPN32768
     end
     def perform
       s.push(Math.asin(s.pop))
+    rescue Math::DomainError
+      raise OperandOutOfRangeException.new
     end
   end
 
@@ -408,6 +414,8 @@ module RPN32768
     end
     def perform
       s.push(Math.acos(s.pop))
+    rescue Math::DomainError
+      raise OperandOutOfRangeException.new
     end
   end
 

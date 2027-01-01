@@ -132,6 +132,27 @@ class EvaluatorTest < Test::Unit::TestCase
     end
   end
 
+  def test_operator_domain_errors
+    assert_raise(OperandOutOfRangeException) do
+      Evaluator.new.eval("-1 log")
+    end
+    assert_raise(OperandOutOfRangeException) do
+      Evaluator.new.eval("-1 ln")
+    end
+    assert_raise(OperandOutOfRangeException) do
+      Evaluator.new.eval("2 asin")
+    end
+    assert_raise(OperandOutOfRangeException) do
+      Evaluator.new.eval("-2 asin")
+    end
+    assert_raise(OperandOutOfRangeException) do
+      Evaluator.new.eval("2 acos")
+    end
+    assert_raise(OperandOutOfRangeException) do
+      Evaluator.new.eval("-2 acos")
+    end
+  end
+
   def test_operator_ftoc
     assert_equal [100], Evaluator.new.eval("212 ftoc")
     assert_equal [0], Evaluator.new.eval("32 ftoc")
