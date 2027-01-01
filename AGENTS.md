@@ -20,8 +20,9 @@ Run commands from the repository root so `Evaluator#help` can find `./rpn32768he
 - **Run tests:** `rake test` (or `ruby test/evaluator_test.rb`)
 - **Run CLI without installing:** `ruby -I src/ruby src/ruby/rpn32768.rb <expression...>`
 - **Install:** `rake install[PREFIX]` (rewrites `install_dir=` in `src/sh/rpn` into `PREFIX/bin/rpn`, and copies `src/ruby/*` plus `rpn32768help.txt` into `PREFIX/share/ruby/rpn32768`)
+- **Bundle single-file executable:** `rake bundle` (writes `./rpn`) or `rake 'bundle[PATH]'` (combines the Ruby sources, optional `rlwrap` re-exec, and `rpn32768help.txt` via `__END__`/`DATA`)
 
-No external gems, bundler, or build step are used. Target Ruby >= 2.0 compatibility (standard Debian stable Ruby; avoid unnecessary newer-only syntax or external dependencies).
+No external gems or Bundler are used. `rake bundle` is an optional packaging step. Target Ruby >= 2.0 compatibility (standard Debian stable Ruby; avoid unnecessary newer-only syntax or external dependencies).
 
 ## Architecture & Conventions
 
