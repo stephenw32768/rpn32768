@@ -40,7 +40,6 @@ task :bundle, [:output] do |t, args|
     .gsub(/^\s*require_relative\s+['"]librpn32768\/(?:exceptions|operations)['"]\s*\r?\n/, '')
   main = File.read('src/ruby/rpn32768.rb')
     .sub(/^\s*require\s+['"]librpn32768['"]\s*\r?\n/, '')
-    .sub(/^#!.*?\r?\n/, '')
   help_text = File.read('rpn32768help.txt')
 
   # Create a header containing the shebang and licence

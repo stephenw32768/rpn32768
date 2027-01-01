@@ -1,5 +1,3 @@
-#!/usr/bin/ruby
-
 #
 # Command-line RPN calculator
 # Copyright (c) 2007-2027 Stephen Williams
