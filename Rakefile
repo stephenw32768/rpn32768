@@ -27,3 +27,58 @@ task :install, [:prefix] do |t, args|
     puts "and puts the wrapper script in /usr/local/bin"
   end
 end
+
+desc 'Bundle Ruby sources, rlwrap support, and help text into a single executable file'
+task :bundle, [:output] do |t, args|
+  output = args[:output] || 'rpn'
+  out_dir = File.dirname(output)
+  FileUtils.mkdir_p(out_dir) unless out_dir == '.'
+
+  exceptions = File.read('src/ruby/librpn32768/exceptions.rb')
+  operations = File.read('src/ruby/librpn32768/operations.rb')
+  librpn = File.read('src/ruby/librpn32768.rb')
+    .gsub(/^\s*require_relative\s+['"]librpn32768\/(?:exceptions|operations)['"]\s*\r?\n/, '')
+  main = File.read('src/ruby/rpn32768.rb')
+    .sub(/^\s*require\s+['"]librpn32768['"]\s*\r?\n/, '')
+  help_text = File.read('rpn32768help.txt')
+
+  # Extract shebang and license header from rpn32768.rb
+  header_end = main.index(/^STRIP_COMMENT/)
+  header = main[0...header_end]
+  body = main[header_end..-1]
+
+  rlwrap_bootstrap = <<-'RUBY'
+# Re-exec under rlwrap when running interactively, matching src/sh/rpn
+if ARGV.empty? && STDIN.tty? && File.executable?($0) && ENV['RPN32768_RLWRAPPED'] != '1'
+  rlwrap = ENV['PATH'].to_s.split(File::PATH_SEPARATOR)
+    .map { |dir| File.join(dir, 'rlwrap') }
+    .find { |path| File.executable?(path) && !File.directory?(path) }
+  if rlwrap
+    state_home = ENV['XDG_STATE_HOME']
+    state_home = File.join(Dir.home, '.local', 'state') if state_home.nil? || state_home.empty?
+    ENV['RLWRAP_HOME'] = File.join(state_home, 'rpn32768')
+    ENV['RPN32768_RLWRAPPED'] = '1'
+    exec(rlwrap, '-C', 'rpn32768', $0)
+  end
+end
+  RUBY
+
+  entry_marker = '# Entry point'
+  body = body.sub(entry_marker, "#{rlwrap_bootstrap}\n#{entry_marker}")
+
+  File.open(output, 'w') do |f|
+    f.write(header)
+    f.write("\n")
+    f.write(exceptions)
+    f.write("\n\n")
+    f.write(operations)
+    f.write("\n\n")
+    f.write(librpn)
+    f.write("\n\n")
+    f.write(body)
+    f.write("\n__END__\n")
+    f.write(help_text)
+  end
+  File.chmod(0755, output)
+  puts "Wrote standalone bundle to #{output}"
+end

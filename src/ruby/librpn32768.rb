@@ -265,21 +265,28 @@ module RPN32768
     def help
       return @help if defined?(@help)
 
-      # find the help in the current directory or on the load path
-
-      ([Dir.pwd] + $LOAD_PATH).map{|p| "#{p}/rpn32768help.txt"}.each do |path|
-        if File.exist?(path)
-          @help = {}
-          # each help is delimited with a blank line
-          IO.read(path).split(/\r?\n\s*\r?\n/).map do |help_lines|
-            help = Help.new(help_lines.split(/\r?\n/))
-            @help[help.op_name] = help
+      text = nil
+      if Object.const_defined?(:DATA)
+        text = DATA.read
+      else
+        # find the help in the current directory or on the load path
+        ([Dir.pwd] + $LOAD_PATH).map{|p| "#{p}/rpn32768help.txt"}.each do |path|
+          if File.exist?(path)
+            text = IO.read(path)
+            break
           end
-          return @help
         end
       end
 
-      raise StandardError('Help file rpn32768help.txt not found')
+      raise StandardError.new('Help file rpn32768help.txt not found') unless text
+
+      @help = {}
+      # each help is delimited with a blank line
+      text.split(/\r?\n\s*\r?\n/).each do |help_lines|
+        help = Help.new(help_lines.split(/\r?\n/))
+        @help[help.op_name] = help
+      end
+      @help
     end
 
     # Shows documentation

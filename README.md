@@ -21,6 +21,16 @@ For example:
 bash$ rake 'install[/home/stephen]'
 ```
 
+To build a single self-contained executable file (with the Ruby sources, optional `rlwrap` support, and help text
+bundled together), do:
+```bash
+bash$ rake bundle
+```
+This writes `./rpn`. You can also pass a custom output path:
+```bash
+bash$ rake 'bundle[/path/to/rpn]'
+```
+
 ## Usage
 
 ### One-shot usage
