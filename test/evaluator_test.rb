@@ -111,6 +111,13 @@ class EvaluatorTest < Test::Unit::TestCase
     assert_instance_of BigDecimal, rpn.stack[0]
   end
 
+  def test_operator_sqrt
+    assert_equal [3.0], Evaluator.new.eval("9 sqrt")
+    assert_raise(OperandOutOfRangeException) do
+      Evaluator.new.eval("-5 sqrt")
+    end
+  end
+
   def test_operator_root
     assert_equal [10], Evaluator.new.eval("1000 3 root")
     assert_equal [2], Evaluator.new.eval("8 3 root")
@@ -120,6 +127,9 @@ class EvaluatorTest < Test::Unit::TestCase
     assert_equal 1, result.size
     assert_instance_of BigDecimal, result[0]
     assert_in_delta 1.2599210498948732, result[0], 1e-12
+    assert_raise(OperandOutOfRangeException) do
+      Evaluator.new.eval("-5 2 root")
+    end
   end
 
   def test_operator_ftoc

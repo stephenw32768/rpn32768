@@ -297,7 +297,7 @@ module RPN32768
     end
     def perform
       s.push(Math.sqrt(s.pop))
-    rescue Errno::EDOM
+    rescue Math::DomainError
       # someone tried to sqrt a negative
       raise OperandOutOfRangeException.new
     end
@@ -316,6 +316,8 @@ module RPN32768
         result = candidate if candidate ** n == x
       end
       s.push(result)
+    rescue Math::DomainError
+      raise OperandOutOfRangeException.new
     end
   end
 
