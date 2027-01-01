@@ -40,12 +40,16 @@ task :bundle, [:output] do |t, args|
     .gsub(/^\s*require_relative\s+['"]librpn32768\/(?:exceptions|operations)['"]\s*\r?\n/, '')
   main = File.read('src/ruby/rpn32768.rb')
     .sub(/^\s*require\s+['"]librpn32768['"]\s*\r?\n/, '')
+    .sub(/^#!.*?\r?\n/, '')
   help_text = File.read('rpn32768help.txt')
 
-  # Extract shebang and license header from rpn32768.rb
-  header_end = main.index(/^STRIP_COMMENT/)
-  header = main[0...header_end]
-  body = main[header_end..-1]
+  # Create a header containing the shebang and licence
+  header = "#!/usr/bin/env ruby\n\n"
+  File.open('LICENSE', 'r') do |file|
+    file.each_line(chomp: true) do |line|
+      header << "# #{line}\n"
+    end
+  end
 
   rlwrap_bootstrap = <<-'RUBY'
 # Re-exec under rlwrap when running interactively, matching src/sh/rpn
@@ -64,7 +68,7 @@ end
   RUBY
 
   entry_marker = '# Entry point'
-  body = body.sub(entry_marker, "#{rlwrap_bootstrap}\n#{entry_marker}")
+  body = main.sub(entry_marker, "#{rlwrap_bootstrap}\n#{entry_marker}")
 
   File.open(output, 'w') do |f|
     f.write(header)
