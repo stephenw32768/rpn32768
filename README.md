@@ -12,9 +12,13 @@ whatever happens to be shipped in Debian's stable distribution; anything later t
 
 ## Installation
 
-To install the wrapper script as in `PREFIX/bin/rpn` and the Ruby files in `PREFIX/share/ruby`, do:
+To install the wrapper script in `PREFIX/bin/rpn` and the Ruby files in `PREFIX/share/ruby`, do:
 ```bash
 bash$ rake install[PREFIX]
+```
+For example:
+```bash
+bash$ rake 'install[/home/stephen]'
 ```
 
 ## Usage
