@@ -35,12 +35,13 @@ module RPN32768
 
   require 'bigdecimal'
 
+  # Don't use scientific notation when formatting BigDecimals.
+  def self.format_number(n)
+    n.is_a?(BigDecimal) ? n.to_s('F') : n.to_s
+  end
+
   # marker superclass from which all calculator operation classes inherit
   class Operation
-    private
-    def format_number(n)
-      n.is_a?(BigDecimal) ? n.to_s('F') : n.to_s
-    end
   end
 
   # superclass from which stack operations inherit
@@ -711,7 +712,7 @@ module RPN32768
       ['.']
     end
     def perform
-      yield format_number(s.pop)
+      yield s.pop
     end
   end
 
@@ -747,7 +748,7 @@ module RPN32768
       ['.s']
     end
     def perform
-      yield s.map(&method(:format_number)).join(' ')
+      yield s.map { |n| RPN32768.format_number(n) }.join(' ')
     end
   end
 

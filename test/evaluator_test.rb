@@ -81,6 +81,23 @@ class EvaluatorTest < Test::Unit::TestCase
     end
   end
 
+  def test_format_number
+    assert_equal "2.5", RPN32768.format_number(BigDecimal("2.5"))
+    assert_equal "10000000000000000.01", RPN32768.format_number(BigDecimal("10000000000000000.01"))
+    assert_equal "42", RPN32768.format_number(42)
+  end
+
+  def test_print_and_dump_stack_bigdecimal
+    rpn = Evaluator.new
+    printed = []
+    rpn.eval("2.5 10000000000000000.01 .s .") do |result|
+      printed << result
+    end
+    assert_equal "2.5 10000000000000000.01", printed[0]
+    assert_instance_of BigDecimal, printed[1]
+    assert_equal BigDecimal("10000000000000000.01"), printed[1]
+  end
+
   def test_operator_addition
     rpn = Evaluator.new
     rpn.eval("1 2 +")

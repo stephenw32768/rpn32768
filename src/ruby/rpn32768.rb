@@ -3,7 +3,7 @@
 #
 # Command-line RPN calculator
 #
-# Copyright (c) 2007-2026 Stephen Williams
+# Copyright (c) 2007-2027 Stephen Williams
 # 
 # Redistribution and use in source and binary forms, with or without
 # modification, are permitted provided that the following conditions are met:
@@ -62,7 +62,7 @@ def interactive(rpn)
         if x.is_a?(String) && x.end_with?("\n")
           puts(x)
         else
-          print("#{x} ")
+          print("#{RPN32768.format_number(x)} ")
         end
         printed = true
       end
@@ -89,7 +89,7 @@ begin
   rpn = Evaluator.new
   if sequence
     rpn.eval(sequence) do |result|
-      puts(result)
+      puts(RPN32768.format_number(result))
     end
   else
     interactive(rpn)
@@ -97,9 +97,7 @@ begin
 
   # print anything left on the stack
   while rpn.stack.size > 0
-    rpn.eval('.') do |result|
-      puts(result)
-    end
+    puts(RPN32768.format_number(rpn.stack.pop))
   end
 
 rescue RPNException => ex
