@@ -7,28 +7,23 @@ can be run to evaluate a single expression, or interactively.
 
 ## Prerequisites
 
-It's written in Ruby and requires a version of the Ruby interpreter that isn't completely ancient.  I use
+It's written in Ruby and requires a reasonably current version of the Ruby interpreter.  I use
 whatever happens to be shipped in Debian's stable distribution; anything later than 2.0 is probably okay.
 
 ## Installation
 
-To install the wrapper script in `PREFIX/bin/rpn` and the Ruby files in `PREFIX/share/ruby`, do:
+To install the wrapper script in `/path/to/bin/rpn` and the Ruby files in `/path/to/share/ruby`, do:
 ```bash
-bash$ rake install[PREFIX]
-```
-For example:
-```bash
-bash$ rake 'install[/home/stephen]'
+bash$ rake 'install[/path/to]'
 ```
 
-To build a single self-contained executable file (with the Ruby sources, optional `rlwrap` support, and help text
-bundled together), do:
+To build a single self-contained executable file (with the Ruby sources and help text bundled together), do:
 ```bash
 bash$ rake bundle
 ```
-This writes `./rpn`. You can also pass a custom output path:
+This writes `./rpn`.  You can also pass a custom output path:
 ```bash
-bash$ rake 'bundle[/path/to/rpn]'
+bash$ rake 'bundle[/path/to/bin/rpn]'
 ```
 
 ## Usage
