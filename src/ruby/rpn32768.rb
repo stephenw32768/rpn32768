@@ -97,7 +97,9 @@ begin
 
   # print anything left on the stack
   while rpn.stack.size > 0
-    puts("#{rpn.stack.pop}")
+    rpn.eval('.') do |result|
+      puts(result)
+    end
   end
 
 rescue RPNException => ex

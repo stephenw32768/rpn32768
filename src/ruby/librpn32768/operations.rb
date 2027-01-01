@@ -1,7 +1,7 @@
 #
 # RPN evaluator
 #
-# Copyright (c) 2007-2026 Stephen Williams
+# Copyright (c) 2007-2027 Stephen Williams
 # 
 # Redistribution and use in source and binary forms, with or without
 # modification, are permitted provided that the following conditions are met:
@@ -33,8 +33,14 @@
 #noinspection RubyInstanceVariableNamingConvention,RubyClassModuleNamingConvention,RubyLiteralArrayInspection
 module RPN32768
 
+  require 'bigdecimal'
+
   # marker superclass from which all calculator operation classes inherit
   class Operation
+    private
+    def format_number(n)
+      n.is_a?(BigDecimal) ? n.to_s('F') : n.to_s
+    end
   end
 
   # superclass from which stack operations inherit
@@ -244,7 +250,7 @@ module RPN32768
       ['inv']
     end
     def perform
-      s.push(1.0 / s.pop)
+      s.push(BigDecimal(1) / s.pop)
     end
   end
 
@@ -301,8 +307,14 @@ module RPN32768
       ['root']
     end
     def perform
-      power = (1.0 / s.pop)
-      s.push(s.pop ** power)
+      n = s.pop
+      x = s.pop
+      result = x ** (BigDecimal(1) / n)
+      if n.integer? && n > 0
+        candidate = result.round
+        result = candidate if candidate ** n == x
+      end
+      s.push(result)
     end
   end
 
@@ -419,7 +431,7 @@ module RPN32768
       ['ftoc']
     end
     def perform
-      s.push((s.pop - 32) * 5 / 9.0)
+      s.push((s.pop - 32) * 5 / BigDecimal(9))
     end
   end
 
@@ -428,7 +440,7 @@ module RPN32768
       ['ctof']
     end
     def perform
-      s.push(s.pop * 9 / 5.0 + 32)
+      s.push(s.pop * 9 / BigDecimal(5) + 32)
     end
   end
 
@@ -699,7 +711,7 @@ module RPN32768
       ['.']
     end
     def perform
-      yield s.pop
+      yield format_number(s.pop)
     end
   end
 
@@ -735,7 +747,7 @@ module RPN32768
       ['.s']
     end
     def perform
-      yield s.join(' ')
+      yield s.map(&method(:format_number)).join(' ')
     end
   end
 

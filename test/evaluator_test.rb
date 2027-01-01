@@ -1,7 +1,7 @@
 #
 # Tests for RPN evaluator
 #
-# Copyright (c) 2007-2026 Stephen Williams
+# Copyright (c) 2007-2027 Stephen Williams
 # 
 # Redistribution and use in source and binary forms, with or without
 # modification, are permitted provided that the following conditions are met:
@@ -29,6 +29,7 @@
 # OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 #
 
+require 'bigdecimal'
 require 'test/unit'
 require_relative '../src/ruby/librpn32768'
 
@@ -84,6 +85,24 @@ class EvaluatorTest < Test::Unit::TestCase
     rpn = Evaluator.new
     rpn.eval("1 2 +")
     assert_equal [3], rpn.stack
+  end
+
+  def test_no_floating_point_error
+    rpn = Evaluator.new
+    rpn.eval("1.09 3 * 4.49 9 * +")
+    assert_equal [BigDecimal("43.68")], rpn.stack
+    assert_instance_of BigDecimal, rpn.stack[0]
+  end
+
+  def test_operator_root
+    assert_equal [10], Evaluator.new.eval("1000 3 root")
+    assert_equal [2], Evaluator.new.eval("8 3 root")
+    assert_equal [2], Evaluator.new.eval("16 4 root")
+    assert_equal [10], Evaluator.new.eval("100 2 root")
+    result = Evaluator.new.eval("2 3 root")
+    assert_equal 1, result.size
+    assert_instance_of BigDecimal, result[0]
+    assert_in_delta 1.2599210498948732, result[0], 1e-12
   end
 
   def test_operator_ftoc

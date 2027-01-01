@@ -245,13 +245,13 @@ module RPN32768
       if arg.kind_of?(Numeric)
         arg
       else
-        # attempt to parse argument as a real if it contains a point
+        # attempt to parse argument as a decimal if it contains a point
         # otherwise assume integer
         number_arg = @sequence.current.chomp
         if number_arg.include?('.')
           # the parser chokes on trailing points -- append a zero
           number_arg << '0' if /\.$/.match(number_arg)
-          ('%f' % number_arg).to_f
+          BigDecimal(number_arg)
         else
           ('%d' % number_arg).to_i
         end
